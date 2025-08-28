@@ -1,0 +1,50 @@
+# Calendar App (阳历 / 农历 / 干支)
+
+一个使用 React Native（Expo）构建的简洁日历，包含：
+
+- 阳历（公历）
+- 农历（含中文日期、月份）
+- 干支纪年/纪月/纪日（天干地支）
+
+## 安装
+
+需要 Node.js 18+。首次在项目目录执行：
+
+```bash
+npm install
+```
+
+如果安装阶段网络受限，请稍后重试。确保安装以下依赖：
+
+```bash
+npm i expo react react-native expo-status-bar dayjs solarlunar
+```
+
+## 运行
+
+```bash
+npm start
+```
+
+按提示在 Expo Go（iOS/Android）中扫码预览，或运行：
+
+```bash
+npm run android
+npm run ios
+```
+
+## 代码结构
+
+- `App.js`：应用入口
+- `src/screens/CalendarScreen.js`：日历页面（顶部导航、月视图、详情面板）
+- `src/ui/CalendarHeader.js`：月份切换与“今天”按钮
+- `src/ui/MonthGrid.js`：6 行 x 7 列的月视图栅格（包含农历小字）
+- `src/utils/lunar.js`：农历与干支的转换与格式化（使用 `solarlunar`）
+
+说明：若 `solarlunar` 未安装，页面仍可加载，但农历与干支会显示占位提示。
+
+## 自定义
+
+- 修改 `MonthGrid.js` 可调整每个日期单元格的样式和显示信息。
+- 需要节气、节日等进阶功能，可在 `lunar.js` 中扩展 `solarlunar` 的返回值，或引入额外算法/数据。
+
