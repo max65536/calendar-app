@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { theme } from './theme';
 
 export const EventModal = ({ visible, date, onCancel, onSave }) => {
   const [title, setTitle] = useState('');
@@ -43,30 +44,33 @@ export const EventModal = ({ visible, date, onCancel, onSave }) => {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)',
+    backgroundColor: 'rgba(15,23,42,0.3)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
   },
   card: {
     width: '100%',
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.radius,
     padding: 16,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   title: {
     fontSize: 16,
     fontWeight: '700',
+    color: theme.colors.fg,
   },
   subtitle: {
     marginTop: 2,
-    color: '#6b7280',
+    color: theme.colors.muted,
   },
   input: {
     marginTop: 12,
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 8,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 14,
@@ -79,24 +83,25 @@ const styles = StyleSheet.create({
   btn: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 8,
+    borderRadius: theme.radius,
     marginLeft: 8,
   },
   cancel: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: theme.colors.accent,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   save: {
-    backgroundColor: '#dbeafe',
+    backgroundColor: theme.colors.primary,
   },
   disabled: {
     opacity: 0.6,
   },
   btnText: {
-    color: '#111827',
+    color: theme.colors.fg,
   },
   saveText: {
-    color: '#1d4ed8',
+    color: theme.colors.primaryFg,
     fontWeight: '700',
   },
 });
-

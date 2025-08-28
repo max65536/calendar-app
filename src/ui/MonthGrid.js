@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Card } from './components/Card';
+import { theme } from './theme';
 import dayjs from 'dayjs';
 import { solarToLunar } from '../utils/lunar';
 
@@ -10,15 +12,15 @@ export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate, onLongPres
 
   return (
     <View style={styles.container}>
-      <View style={styles.weekHeaderRow}>
+      <Card style={styles.weekHeaderRow}>
         {WEEK_LABELS.map((w) => (
           <View key={w} style={styles.weekHeaderCell}>
             <Text style={styles.weekHeaderText}>{w}</Text>
           </View>
         ))}
-      </View>
+      </Card>
 
-      <View style={styles.grid}>
+      <Card style={styles.grid}>
         {days.map((d) => (
           <DayCell
             key={d.toString()}
@@ -32,7 +34,7 @@ export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate, onLongPres
             onLongPress={() => onLongPressDate && onLongPressDate(d.toDate())}
           />
         ))}
-      </View>
+      </Card>
     </View>
   );
 };
@@ -75,30 +77,32 @@ function buildMonthDays(month) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 8,
-    paddingBottom: 8,
+    paddingHorizontal: 12,
+    paddingBottom: 12,
   },
   weekHeaderRow: {
     flexDirection: 'row',
-    marginTop: 4,
-    marginBottom: 6,
+    marginTop: 12,
+    marginBottom: 8,
+    paddingVertical: 8,
   },
   weekHeaderCell: {
     width: `${100 / 7}%`,
     alignItems: 'center',
   },
   weekHeaderText: {
-    color: '#6b7280',
+    color: theme.colors.muted,
     fontSize: 12,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    paddingVertical: 4,
   },
   cell: {
     position: 'relative',
     width: `${100 / 7}%`,
-    height: 52,
+    height: 56,
     paddingVertical: 6,
     paddingHorizontal: 6,
   },
@@ -107,21 +111,21 @@ const styles = StyleSheet.create({
   },
   cellInner: {
     flex: 1,
-    borderRadius: 8,
+    borderRadius: theme.radius,
     paddingVertical: 4,
     paddingHorizontal: 6,
     justifyContent: 'space-between',
   },
   gregorian: {
     fontSize: 14,
-    color: '#111827',
+    color: theme.colors.fg,
   },
   weekend: {
-    color: '#b45309',
+    color: theme.colors.muted,
   },
   lunar: {
     fontSize: 10,
-    color: '#6b7280',
+    color: theme.colors.muted,
   },
   dot: {
     position: 'absolute',
@@ -130,21 +134,21 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#10b981',
+    backgroundColor: theme.colors.primary,
   },
   today: {
-    color: '#2563eb',
+    color: theme.colors.primary,
     fontWeight: '700',
   },
   selectedOverlay: {
     position: 'absolute',
     inset: 4,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: '#2563eb',
+    borderRadius: theme.radius,
+    backgroundColor: theme.colors.primary,
+    opacity: 0.12,
   },
   selectedText: {
-    color: '#111827',
+    color: theme.colors.fg,
   },
 });
 

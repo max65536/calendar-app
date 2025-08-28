@@ -6,6 +6,9 @@ import { CalendarHeader } from '../ui/CalendarHeader';
 import { MonthGrid } from '../ui/MonthGrid';
 import { solarToLunar, formatGanzhi } from '../utils/lunar';
 import { EventModal } from '../ui/EventModal';
+import { Card } from '../ui/components/Card';
+import { Badge } from '../ui/components/Badge';
+import { theme } from '../ui/theme';
 
 export const CalendarScreen = () => {
   dayjs.locale('zh-cn');
@@ -75,7 +78,7 @@ export const CalendarScreen = () => {
         />
       </View>
 
-      <View style={styles.detail}>
+      <Card style={styles.detailCard}>
         <Text style={styles.detailTitle}>日期详情</Text>
         <Text style={styles.detailRow}>
           <Text style={styles.label}>阳历：</Text>
@@ -95,25 +98,17 @@ export const CalendarScreen = () => {
             {lunar.zodiac}
           </Text>
         ) : null}
-        {lunar?.term ? (
-          <Text style={styles.detailRow}>
-            <Text style={styles.label}>节气：</Text>
-            {lunar.term}
-          </Text>
-        ) : null}
-        {lunar?.festival ? (
-          <Text style={styles.detailRow}>
-            <Text style={styles.label}>节日：</Text>
-            {lunar.festival}
-          </Text>
-        ) : null}
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
+          {lunar?.term ? <Badge>{lunar.term}</Badge> : null}
+          {lunar?.festival ? <Badge>{lunar.festival}</Badge> : null}
+        </View>
 
-        <Text style={[styles.detailTitle, { marginTop: 8 }]}>事件</Text>
+        <Text style={[styles.detailTitle, { marginTop: 12 }]}>事件</Text>
         <EventList
           items={events[dateKey(selectedDate)] || []}
           onDelete={onDeleteEvent}
         />
-      </View>
+      </Card>
 
       <EventModal
         visible={!!editingDate}
@@ -128,26 +123,44 @@ export const CalendarScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.bg,
   },
-  detail: {
-    paddingHorizontal: 16,
+  detailCard: {
+    marginHorizontal: 12,
+    marginTop: 12,
+    paddingHorizontal: 12,
     paddingVertical: 12,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#eee',
   },
   detailTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
+    color: theme.colors.fg,
     marginBottom: 6,
   },
   detailRow: {
     fontSize: 14,
-    color: '#333',
+    color: theme.colors.fg,
     marginTop: 2,
   },
   label: {
-    color: '#666',
+    color: theme.colors.muted,
+  },
+  eventItem: {
+    paddingVertical: 8,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: theme.colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  eventText: {
+    color: theme.colors.fg,
+    fontSize: 14,
+  },
+  eventDel: {
+    color: theme.colors.destructive,
+    fontSize: 12,
+    fontWeight: '700',
   },
 });
 

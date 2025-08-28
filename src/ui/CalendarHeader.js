@@ -1,54 +1,37 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { Button } from './components/Button';
+import { Card } from './components/Card';
+import { theme } from './theme';
 
 export const CalendarHeader = ({ currentMonth, onPrev, onNext, onToday }) => {
   return (
-    <View style={styles.container}>
-      <TouchableOpacity onPress={onPrev} style={styles.btn}>
-        <Text style={styles.btnText}>上月</Text>
-      </TouchableOpacity>
-      <Text style={styles.title}>{currentMonth.format('YYYY年M月')}</Text>
-      <TouchableOpacity onPress={onNext} style={styles.btn}>
-        <Text style={styles.btnText}>下月</Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={onToday} style={styles.today}>
-        <Text style={styles.todayText}>今天</Text>
-      </TouchableOpacity>
-    </View>
+    <Card style={styles.container}>
+      <View style={styles.row}>
+        <Button title="上月" variant="outline" size="sm" onPress={onPrev} />
+        <Text style={styles.title}>{currentMonth.format('YYYY年M月')}</Text>
+        <Button title="下月" variant="outline" size="sm" onPress={onNext} />
+        <Button title="今天" variant="default" size="sm" onPress={onToday} />
+      </View>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
+    marginHorizontal: 12,
+    marginTop: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 8,
+  },
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#eee',
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
-  },
-  btn: {
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    backgroundColor: '#f3f4f6',
-    borderRadius: 6,
-  },
-  btnText: {
-    color: '#111827',
-    fontSize: 14,
-  },
-  today: {
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-  },
-  todayText: {
-    color: '#2563eb',
-    fontWeight: '600',
+    color: theme.colors.fg,
   },
 });
-
