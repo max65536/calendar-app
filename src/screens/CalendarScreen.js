@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import { CalendarHeader } from '../ui/CalendarHeader';
 import { MonthGrid } from '../ui/MonthGrid';
-import { solarToLunar, formatGanzhi } from '../utils/lunar';
+import { solarToLunar, formatGanzhi, formatGanzhiHour } from '../utils/lunar';
 import { EventModal } from '../ui/EventModal';
 import { Card } from '../ui/components/Card';
 import { Badge } from '../ui/components/Badge';
@@ -91,6 +91,10 @@ export const CalendarScreen = () => {
         <Text style={styles.detailRow}>
           <Text style={styles.label}>干支：</Text>
           {lunar ? formatGanzhi(lunar) : '安装 solarlunar 后显示'}
+        </Text>
+        <Text style={styles.detailRow}>
+          <Text style={styles.label}>干支时：</Text>
+          {lunar ? formatGanzhiHour(selectedDate.toDate(), lunar.gzDay) : '安装 solarlunar 后显示'}
         </Text>
         {lunar?.zodiac ? (
           <Text style={styles.detailRow}>

@@ -33,6 +33,14 @@ npm run android
 npm run ios
 ```
 
+## Android 桌面小组件（方案 B）
+
+本项目支持采用“Plan B：react-native-android-widget”路线，在同一仓库内为 Android 桌面添加一个显示干支年/月/日/时的小组件。
+
+- 不能在 Expo Go 预览；需要 `expo prebuild` 后安装到设备。
+- 代码与步骤文档见 `WIDGET_DEV.md` 与 `src/widget/README_WIDGET.md`。
+- 小组件布局与刷新逻辑示例见 `src/widget/*.template.js`（安装依赖后去掉 `.template` 后缀）。
+
 ## 代码结构
 
 - `App.js`：应用入口
@@ -40,6 +48,7 @@ npm run ios
 - `src/ui/CalendarHeader.js`：月份切换与“今天”按钮
 - `src/ui/MonthGrid.js`：6 行 x 7 列的月视图栅格（包含农历小字）
 - `src/utils/lunar.js`：农历与干支的转换与格式化（使用 `solarlunar`）
+- `src/widget/`：Android 桌面小组件模板与开发说明（方案 B）
 
 说明：若 `solarlunar` 未安装，页面仍可加载，但农历/干支/节气/节日会显示占位提示。
 
