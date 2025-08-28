@@ -5,7 +5,7 @@ import { solarToLunar } from '../utils/lunar';
 
 const WEEK_LABELS = ['一', '二', '三', '四', '五', '六', '日'];
 
-export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate }) => {
+export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate, onLongPressDate, hasEvent }) => {
   const days = useMemo(() => buildMonthDays(currentMonth), [currentMonth]);
 
   return (
@@ -27,7 +27,9 @@ export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate }) => {
             isToday={d.isSame(dayjs(), 'day')}
             isSelected={d.isSame(selectedDate, 'day')}
             isWeekend={[5,6].includes((d.day()+6)%7)}
+            hasEvent={hasEvent ? hasEvent(d.toDate()) : false}
             onPress={() => onSelectDate(d.toDate())}
+            onLongPress={() => onLongPressDate && onLongPressDate(d.toDate())}
           />
         ))}
       </View>
@@ -35,7 +37,7 @@ export const MonthGrid = ({ currentMonth, selectedDate, onSelectDate }) => {
   );
 };
 
-const DayCell = ({ date, isCurrentMonth, isToday, isSelected, isWeekend, onPress }) => {
+const DayCell = ({ date, isCurrentMonth, isToday, isSelected, isWeekend, hasEvent, onPress, onLongPress }) => {
   const lunar = useMemo(() => solarToLunar(date.toDate()), [date]);
   const lunarLabel = pickSubLabel(lunar);
   const topLabel = date.date();
@@ -43,7 +45,7 @@ const DayCell = ({ date, isCurrentMonth, isToday, isSelected, isWeekend, onPress
   const lunarTop = firstOfLunarMonth ? lunar?.lunarMonthChinese : lunarLabel;
 
   return (
-    <TouchableOpacity style={[styles.cell, !isCurrentMonth && styles.dimCell]} onPress={onPress}>
+    <TouchableOpacity style={[styles.cell, !isCurrentMonth && styles.dimCell]} onPress={onPress} onLongPress={onLongPress} delayLongPress={250}>
       <View style={styles.cellInner}>
         <Text style={[styles.gregorian, isWeekend && styles.weekend, isToday && styles.today, isSelected && styles.selectedText]}>
           {topLabel}
@@ -51,6 +53,7 @@ const DayCell = ({ date, isCurrentMonth, isToday, isSelected, isWeekend, onPress
         <Text style={[styles.lunar, isSelected && styles.selectedText]} numberOfLines={1}>
           {lunarTop || ' '}
         </Text>
+        {hasEvent ? <View style={styles.dot} /> : null}
       </View>
       {isSelected && <View style={styles.selectedOverlay} />}
     </TouchableOpacity>
@@ -119,6 +122,15 @@ const styles = StyleSheet.create({
   lunar: {
     fontSize: 10,
     color: '#6b7280',
+  },
+  dot: {
+    position: 'absolute',
+    bottom: 4,
+    right: 6,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#10b981',
   },
   today: {
     color: '#2563eb',
